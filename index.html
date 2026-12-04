@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>三重工作室 · 预约</title>
+<title>三重工作室 · 預約</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 友好、利落，像前台小姐姐递给你一张预约卡
-   IDEA: 工作室的平面图 + 一张可以撕下的预约票根
-   PICTURE: 三间房的平面图本身就是选择器，点哪间就亮哪间
-   COLOUR and TYPE: 钴蓝主色，纸白辅色，珊瑚橙点睛；Noto Sans SC 900/400
-   LAYOUT: 顶部即预约工具（平面图→日期→时段→票根），下面是空间介绍、价格须知、常见问题、页脚 */
+/* VOICE: 友好、利落，像櫃檯人員遞給你一張預約卡
+   IDEA: 工作室的平面圖 + 一張可以撕下的預約票根
+   PICTURE: 三間房的平面圖本身就是選擇器，點哪間就亮哪間
+   COLOUR and TYPE: 鈷藍主色，紙白輔色，珊瑚橙點睛；Noto Sans TC 900/400
+   LAYOUT: 頂部即預約工具（平面圖→日期→時段→票根），下面是空間介紹、價格須知、常見問題、頁尾 */
 :root{color-scheme:light dark;
   --bg:light-dark(#f6f5f1,#0f1530);--paper:light-dark(#ffffff,#18204a);--ink:light-dark(#141a33,#eef0fa);
   --mute:light-dark(#5a6180,#a7aed0);--line:light-dark(#dcdde6,#2b3566);
   --blue:#2340d9;--blue2:light-dark(#e6eaff,#243080);--coral:#ff6b4a;--busy:light-dark(#eceef4,#1f2852)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 a{color:inherit}
@@ -118,67 +118,67 @@ footer p{margin:4px 0;opacity:.8}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="#fff"/><rect x="6" y="6" width="8" height="18" rx="2" fill="#2340d9"/><rect x="16" y="6" width="8" height="8" rx="2" fill="#ff6b4a"/><rect x="16" y="16" width="8" height="8" rx="2" fill="#2340d9"/></svg>三重工作室</a>
-  <div class="links"><a href="#book">立即预约</a><a href="#spaces">空间介绍</a><a href="#rules">价格须知</a><a href="#mine">我的预约</a><a href="#contact">联系我们</a></div>
+  <div class="links"><a href="#book">立即預約</a><a href="#spaces">空間介紹</a><a href="#rules">價格須知</a><a href="#mine">我的預約</a><a href="#contact">聯絡我們</a></div>
 </div></nav>
 
 <header class="hero band" id="top"><div class="wrap" id="book">
-  <h1>三个空间，一张票就够了</h1>
-  <p class="lead">摄影棚、录音室、排练室，按小时预约。选房间 → 选日期 → 选时段，右边票根即时算好价格。</p>
+  <h1>三個空間，一張票就夠了</h1>
+  <p class="lead">攝影棚、錄音室、排練室，以小時計費。選房間 → 選日期 → 選時段，右邊票根即時算好價格。</p>
   <div class="board">
     <div class="card">
-      <p class="step"><b>1</b>选择空间 <span class="mute small" id="roomHint"></span></p>
-      <svg class="plan" viewBox="0 0 600 300" role="group" aria-label="工作室平面图，点选空间" id="plan"></svg>
-      <p class="step" style="margin-top:18px"><b>2</b>选择日期</p>
+      <p class="step"><b>1</b>選擇空間 <span class="mute small" id="roomHint"></span></p>
+      <svg class="plan" viewBox="0 0 600 300" role="group" aria-label="工作室平面圖，點選空間" id="plan"></svg>
+      <p class="step" style="margin-top:18px"><b>2</b>選擇日期</p>
       <div class="days" id="days"></div>
-      <p class="step" style="margin-top:8px"><b>3</b>选择时段 <span class="mute small">可连选多个小时</span></p>
+      <p class="step" style="margin-top:8px"><b>3</b>選擇時段 <span class="mute small">可連選多個小時</span></p>
       <div class="slots" id="slots"></div>
-      <div class="legend"><span><i style="background:var(--paper);border:1.5px solid var(--line)"></i>可预约</span><span><i style="background:var(--coral)"></i>已选</span><span><i style="background:var(--busy)"></i>已被预约</span></div>
+      <div class="legend"><span><i style="background:var(--paper);border:1.5px solid var(--line)"></i>可預約</span><span><i style="background:var(--coral)"></i>已選</span><span><i style="background:var(--busy)"></i>已被預約</span></div>
     </div>
     <div class="ticket" id="ticket"></div>
   </div>
 </div><div class="hero-foot" aria-hidden="true"></div></header>
 
 <section class="band" id="spaces"><div class="wrap">
-  <h2>空间介绍</h2>
+  <h2>空間介紹</h2>
   <div class="rooms" id="roomCards"></div>
-  <p class="mute small" style="margin-top:14px">以上空间配置与价格为示例内容，请按工作室实际情况修改。</p>
+  <p class="mute small" style="margin-top:14px">以上空間配置與價格為範例內容，請依工作室實際情況修改。</p>
 </div></section>
 
 <section class="band" id="rules" style="background:var(--paper)"><div class="wrap info">
   <div>
-    <h2>价格与时段</h2>
-    <table><thead><tr><th>空间</th><th class="n">平日 / 小时</th><th class="n">周末 / 小时</th><th class="n">最少</th></tr></thead><tbody id="priceRows"></tbody></table>
-    <p class="mute small">营业时间每天 09:00–22:00。连续预约 4 小时及以上享 9 折。</p>
+    <h2>價格與時段</h2>
+    <table><thead><tr><th>空間</th><th class="n">平日 / 小時</th><th class="n">週末 / 小時</th><th class="n">最少</th></tr></thead><tbody id="priceRows"></tbody></table>
+    <p class="mute small">營業時間每天 09:00–22:00。連續預約 4 小時及以上享 9 折。</p>
   </div>
   <div>
-    <h2>常见问题</h2>
-    <details open><summary>可以改期或取消吗？</summary><p>使用前 24 小时以上可免费改期或取消；24 小时内取消收取 50% 费用。</p></details>
-    <details><summary>需要提前多久到？</summary><p>建议提前 10 分钟到场，预约时间包含进场布置与离场整理。</p></details>
-    <details><summary>可以自带器材吗？</summary><p>可以。大型灯具或乐器请在备注中说明，方便我们预留电源与动线。</p></details>
-    <details><summary>怎么付款？</summary><p>预约成功后工作室会与你联系确认，到场后付款即可。</p></details>
+    <h2>常見問題</h2>
+    <details open><summary>可以改期或取消嗎？</summary><p>使用前 24 小時以上可免費改期或取消；24 小時內取消收取 50% 費用。</p></details>
+    <details><summary>需要提前多久到？</summary><p>建議提前 10 分鐘到場，預約時間包含進場佈置與離場整理。</p></details>
+    <details><summary>可以自帶器材嗎？</summary><p>可以。大型燈具或樂器請在備註中說明，方便我們預留電源與動線。</p></details>
+    <details><summary>怎麼付款？</summary><p>預約成功後工作室會與你聯絡確認，到場後付款即可。</p></details>
   </div>
 </div></section>
 
 <section class="band" id="mine"><div class="wrap">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px"><h2>我的预约</h2><span class="mute small">保存在本浏览器中</span></div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px"><h2>我的預約</h2><span class="mute small">儲存在本瀏覽器中</span></div>
   <div class="mine" id="mineList"></div>
 </div></section>
 
 <footer class="band" id="contact"><div class="wrap">
-  <div><h3>三重工作室</h3><p>摄影 · 录音 · 排练</p></div>
-  <div><h3>营业时间</h3><p>每天 09:00 – 22:00</p></div>
-  <div><h3>联系我们</h3><p>地址：（请填写）</p><p>电话：（请填写）</p></div>
+  <div><h3>三重工作室</h3><p>攝影 · 錄音 · 排練</p></div>
+  <div><h3>營業時間</h3><p>每天 09:00 – 22:00</p></div>
+  <div><h3>聯絡我們</h3><p>地址：（請填寫）</p><p>電話：（請填寫）</p></div>
 </div></footer>
 
 <script>
 {
 const ROOMS=[
-  {id:'A',name:'A 摄影棚',tag:'自然光 · 无影墙',size:'45㎡',cap:8,wk:600,we:800,min:2,
-   feat:['4.5m 弧形无影墙','南向大窗自然光','闪光灯 ×3 与柔光箱','化妆台与换衣间']},
-  {id:'B',name:'B 录音室',tag:'隔音 · 人声 / 播客',size:'18㎡',cap:4,wk:500,we:650,min:1,
-   feat:['专业声学处理','电容麦 ×2 与声卡','监听音箱与耳机','可录播客 / 配音']},
-  {id:'C',name:'C 排练室',tag:'镜墙 · 舞蹈 / 乐队',size:'35㎡',cap:12,wk:400,we:550,min:1,
-   feat:['整面镜墙与木地板','鼓组、音箱、键盘','蓝牙音响','可做舞蹈课、小型排练']}
+  {id:'A',name:'A 攝影棚',tag:'自然光 · 無影牆',size:'45㎡',cap:8,wk:600,we:800,min:2,
+   feat:['4.5m 弧形無影牆','南向大窗自然光','閃光燈 ×3 與柔光箱','化妝台與換衣間']},
+  {id:'B',name:'B 錄音室',tag:'隔音 · 人聲 / Podcast',size:'18㎡',cap:4,wk:500,we:650,min:1,
+   feat:['專業聲學處理','電容式麥克風 ×2 與音效卡','監聽音箱與耳機','可錄Podcast / 配音']},
+  {id:'C',name:'C 排練室',tag:'鏡牆 · 舞蹈 / 樂團',size:'35㎡',cap:12,wk:400,we:550,min:1,
+   feat:['整面鏡牆與木地板','鼓組、音箱、鍵盤','藍芽音響','可做舞蹈課、小型排練']}
 ];
 const OPEN=9,CLOSE=22,KEY='sanchong-bookings';
 const $=s=>document.querySelector(s);
@@ -194,7 +194,7 @@ const today=new Date();today.setHours(0,0,0,0);
 const DAYS=Array.from({length:14},(_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
 const st={room:'A',day:ymd(DAYS[0]),sel:[],done:null};
 
-// 示例：用日期和房间生成稳定的"已被预约"时段
+// 範例：用日期和房間生成穩定的"已被預約"時段
 function sampleBusy(room,day){
   let h=0;for(const c of room+day)h=(h*31+c.charCodeAt(0))>>>0;
   const out=new Set();
@@ -221,17 +221,17 @@ function drawPlan(){
     return `<g class="room${st.room===r.id?' on':''}" data-r="${r.id}" tabindex="0" role="button" aria-pressed="${st.room===r.id}" aria-label="${r.name}">
       <rect class="fl" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/>${props[r.id]}
       <text x="${x+18}" y="${y+h-40}">${r.name}</text><text class="s" x="${x+18}" y="${y+h-18}">${r.size} · ${r.cap}人</text></g>`}).join('');
-  $('#roomHint').textContent='已选 '+R(st.room).name;
+  $('#roomHint').textContent='已選 '+R(st.room).name;
 }
 function drawDays(){
   $('#days').innerHTML=DAYS.map((d,i)=>{const k=ymd(d);
-    return `<button type="button" data-d="${k}" class="${st.day===k?'on':''}" aria-pressed="${st.day===k}"><small>${i===0?'今天':i===1?'明天':'周'+WD[d.getDay()]}</small><b>${d.getMonth()+1}/${d.getDate()}</b></button>`}).join('');
+    return `<button type="button" data-d="${k}" class="${st.day===k?'on':''}" aria-pressed="${st.day===k}"><small>${i===0?'今天':i===1?'明天':'週'+WD[d.getDay()]}</small><b>${d.getMonth()+1}/${d.getDate()}</b></button>`}).join('');
 }
 function drawSlots(){
   const b=busy(st.room,st.day);
   let html='';
   for(let t=OPEN;t<CLOSE;t++){const on=st.sel.includes(t);
-    html+=`<button type="button" data-t="${t}" ${b.has(t)?'disabled aria-label="'+pad(t)+':00 已被预约"':''} class="${on?'on':''}" aria-pressed="${on}">${pad(t)}:00</button>`}
+    html+=`<button type="button" data-t="${t}" ${b.has(t)?'disabled aria-label="'+pad(t)+':00 已被預約"':''} class="${on?'on':''}" aria-pressed="${on}">${pad(t)}:00</button>`}
   $('#slots').innerHTML=html;
 }
 function calc(){
@@ -244,24 +244,24 @@ let draft={name:'',phone:'',people:'1',note:''};
 function drawTicket(){
   const t=$('#ticket');
   if(st.done){const m=st.done;
-    t.innerHTML=`<div class="top"><div class="small">预约已提交</div><div class="big">${esc(R(m.room).name)}</div></div><div class="perf"></div>
-    <div class="body done"><div class="mute small">预约编号</div><div class="code">${esc(m.code)}</div>
+    t.innerHTML=`<div class="top"><div class="small">預約已提交</div><div class="big">${esc(R(m.room).name)}</div></div><div class="perf"></div>
+    <div class="body done"><div class="mute small">預約編號</div><div class="code">${esc(m.code)}</div>
     <p>${esc(m.day)}　${pad(m.start)}:00 – ${pad(m.end)}:00<br>${esc(m.name)} · ${money(m.total)}</p>
-    <p class="mute small">工作室会尽快与你联系确认。请截图保存此票根。</p>
-    <button class="btn" type="button" id="again">再约一次</button></div>`;return}
+    <p class="mute small">工作室會盡快與你聯絡確認。請截圖儲存此票根。</p>
+    <button class="btn" type="button" id="again">再約一次</button></div>`;return}
   const c=calc(),d=new Date(st.day+'T00:00');
-  t.innerHTML=`<div class="top"><div class="small">你的预约票根</div><div class="big">${R(st.room).name}</div><div class="small">${d.getMonth()+1}月${d.getDate()}日 周${WD[d.getDay()]}${isWeekend(st.day)?' · 周末价':''}</div></div><div class="perf"></div>
+  t.innerHTML=`<div class="top"><div class="small">你的預約票根</div><div class="big">${R(st.room).name}</div><div class="small">${d.getMonth()+1}月${d.getDate()}日 週${WD[d.getDay()]}${isWeekend(st.day)?' · 週末價':''}</div></div><div class="perf"></div>
   <form class="body" id="form" novalidate>
-    <dl class="sum"><dt>时段</dt><dd>${c?pad(c.start)+':00 – '+pad(c.end)+':00':'<span class="mute">尚未选择</span>'}</dd>
-    <dt>时长</dt><dd>${c?c.hrs+' 小时':'—'}</dd><dt>单价</dt><dd>${money(isWeekend(st.day)?R(st.room).we:R(st.room).wk)} / 小时</dd>
-    ${c&&c.disc?`<dt>满 4 小时 9 折</dt><dd>− ${money(c.disc)}</dd>`:''}</dl>
-    <div class="total"><span>合计</span><strong>${c?money(c.total):'NT$ 0'}</strong></div>
+    <dl class="sum"><dt>時段</dt><dd>${c?pad(c.start)+':00 – '+pad(c.end)+':00':'<span class="mute">尚未選擇</span>'}</dd>
+    <dt>時長</dt><dd>${c?c.hrs+' 小時':'—'}</dd><dt>單價</dt><dd>${money(isWeekend(st.day)?R(st.room).we:R(st.room).wk)} / 小時</dd>
+    ${c&&c.disc?`<dt>滿 4 小時 9 折</dt><dd>− ${money(c.disc)}</dd>`:''}</dl>
+    <div class="total"><span>合計</span><strong>${c?money(c.total):'NT$ 0'}</strong></div>
     <label for="f-name">姓名 *</label><input id="f-name" autocomplete="name" value="${esc(draft.name)}">
-    <div class="row2"><div><label for="f-phone">手机 *</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(draft.phone)}"></div>
-    <div><label for="f-people">人数</label><select id="f-people">${Array.from({length:R(st.room).cap},(_,i)=>`<option ${String(i+1)===draft.people?'selected':''}>${i+1}</option>`).join('')}</select></div></div>
-    <label for="f-note">备注</label><textarea id="f-note" placeholder="拍摄类型、自带器材等">${esc(draft.note)}</textarea>
+    <div class="row2"><div><label for="f-phone">手機 *</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(draft.phone)}"></div>
+    <div><label for="f-people">人數</label><select id="f-people">${Array.from({length:R(st.room).cap},(_,i)=>`<option ${String(i+1)===draft.people?'selected':''}>${i+1}</option>`).join('')}</select></div></div>
+    <label for="f-note">備註</label><textarea id="f-note" placeholder="拍攝類型、自帶器材等">${esc(draft.note)}</textarea>
     <div class="err" id="err" role="alert"></div>
-    <button class="btn" type="submit" ${c?'':'disabled'}>确认预约</button>
+    <button class="btn" type="submit" ${c?'':'disabled'}>確認預約</button>
   </form>`;
 }
 function drawRooms(){
@@ -271,15 +271,15 @@ function drawRooms(){
   $('#roomCards').innerHTML=ROOMS.map(r=>`<article class="room-card"><svg viewBox="0 0 300 160" aria-hidden="true"><rect x="0" y="140" width="300" height="20" fill="#000" opacity=".15"/>${icon[r.id]}</svg>
     <div class="in"><h3>${r.name}</h3><div class="mute small">${r.tag} · ${r.size} · 最多 ${r.cap} 人</div>
     <ul>${r.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
-    <div class="price"><span><b>${money(r.wk)}</b> <span class="mute small">/ 小时起</span></span><button class="btn ghost" type="button" data-pick="${r.id}">预约这间</button></div></div></article>`).join('');
-  $('#priceRows').innerHTML=ROOMS.map(r=>`<tr><td>${r.name}</td><td class="n">${money(r.wk)}</td><td class="n">${money(r.we)}</td><td class="n">${r.min} 小时</td></tr>`).join('');
+    <div class="price"><span><b>${money(r.wk)}</b> <span class="mute small">/ 小時起</span></span><button class="btn ghost" type="button" data-pick="${r.id}">預約這間</button></div></div></article>`).join('');
+  $('#priceRows').innerHTML=ROOMS.map(r=>`<tr><td>${r.name}</td><td class="n">${money(r.wk)}</td><td class="n">${money(r.we)}</td><td class="n">${r.min} 小時</td></tr>`).join('');
 }
 function drawMine(){
   const list=mine.filter(m=>m.day>=ymd(today)).sort((a,b)=>(a.day+pad(a.start)).localeCompare(b.day+pad(b.start)));
   $('#mineList').innerHTML=list.length?list.map(m=>`<div class="it"><span class="c">${esc(m.code)}</span><span>${esc(R(m.room)?.name||m.room)}</span>
     <span>${esc(m.day)} ${pad(m.start)}:00–${pad(m.end)}:00</span><span>${esc(m.name)} · ${money(m.total)}</span>
-    <button class="btn ghost" type="button" data-cancel="${esc(m.code)}">取消预约</button></div>`).join('')
-    :'<p class="mute">还没有预约。上方选好时段就能出票。</p>';
+    <button class="btn ghost" type="button" data-cancel="${esc(m.code)}">取消預約</button></div>`).join('')
+    :'<p class="mute">還沒有預約。上方選好時段就能出票。</p>';
 }
 function all(){drawPlan();drawDays();drawSlots();drawTicket();drawMine()}
 
@@ -298,17 +298,17 @@ $('#ticket').addEventListener('input',e=>{const k=e.target.id?.slice(2);if(k in 
 $('#ticket').addEventListener('change',e=>{const k=e.target.id?.slice(2);if(k in draft)draft[k]=e.target.value});
 $('#ticket').addEventListener('click',e=>{if(e.target.id==='again'){st.done=null;st.sel=[];drawSlots();drawTicket()}});
 $('#ticket').addEventListener('submit',e=>{e.preventDefault();const c=calc(),err=$('#err');
-  if(!c){err.textContent='请先选择时段';return}
-  if(c.hrs<c.r.min){err.textContent=`${c.r.name} 最少预约 ${c.r.min} 小时`;return}
-  if(!draft.name.trim()){err.textContent='请填写姓名';$('#f-name').focus();return}
-  if(!/^[0-9+\-\s]{8,15}$/.test(draft.phone.trim())){err.textContent='请填写正确的手机号码';$('#f-phone').focus();return}
+  if(!c){err.textContent='請先選擇時段';return}
+  if(c.hrs<c.r.min){err.textContent=`${c.r.name} 最少預約 ${c.r.min} 小時`;return}
+  if(!draft.name.trim()){err.textContent='請填寫姓名';$('#f-name').focus();return}
+  if(!/^[0-9+\-\s]{8,15}$/.test(draft.phone.trim())){err.textContent='請填寫正確的手機號碼';$('#f-phone').focus();return}
   const code='SC'+Date.now().toString(36).slice(-5).toUpperCase();
   const m={code,room:c.r.id,day:st.day,start:c.start,end:c.end,total:c.total,name:draft.name.trim(),phone:draft.phone.trim(),people:draft.people,note:draft.note.trim(),at:new Date().toISOString()};
   mine.push(m);save();st.done=m;st.sel=[];draft.note='';drawSlots();drawTicket();drawMine()});
 $('#roomCards').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;pickRoom(b.dataset.pick);$('#book').scrollIntoView()});
 $('#mineList').addEventListener('click',e=>{const b=e.target.closest('[data-cancel]');if(!b)return;
   if(b.dataset.sure){mine=mine.filter(m=>m.code!==b.dataset.cancel);save();if(st.done?.code===b.dataset.cancel)st.done=null;all()}
-  else{b.dataset.sure='1';b.textContent='再点一次确认取消'}});
+  else{b.dataset.sure='1';b.textContent='再點一次確認取消'}});
 
 drawRooms();all();
 }
