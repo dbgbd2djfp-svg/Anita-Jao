@@ -123,8 +123,8 @@ footer p{margin:4px 0;opacity:.8}
 </div></nav>
 
 <header class="hero band" id="top"><div class="wrap" id="book">
-  <h1>一間大教室，三間療癒室</h1>
-  <p class="lead">大教室可講課、辦講座與活動；三間療癒室備有美容床，可做療癒與面部撥筋。皆以小時計費。選房間 → 選日期 → 選時段，右邊票根即時算好價格。</p>
+  <h1>一間大教室，三間美容室</h1>
+  <p class="lead">大教室可講課、辦講座與活動；美容一、美容二與 VIP 室皆備有美容床，可做療癒與面部撥筋。皆以小時計費。選房間 → 選日期 → 選時段，右邊票根即時算好價格。</p>
   <div class="board">
     <div class="card">
       <p class="step"><b>1</b>選擇空間 <span class="mute small" id="roomHint"></span></p>
@@ -177,9 +177,10 @@ const TF=['獨立空間，私密安靜','專業美容床','可做身心療癒、
 const ROOMS=[
   {id:'H',name:'大教室',tag:'講課 · 講座 · 活動',size:'50㎡',cap:30,wk:800,we:1000,min:2,
    feat:['投影機與布幕','白板與講台','桌椅可自由排列','麥克風與音響']},
-  {id:'T1',name:'療癒室 1',tag:'美容床 · 療癒 / 撥筋',size:'8㎡',cap:2,wk:300,we:350,min:1,feat:TF},
-  {id:'T2',name:'療癒室 2',tag:'美容床 · 療癒 / 撥筋',size:'8㎡',cap:2,wk:300,we:350,min:1,feat:TF},
-  {id:'T3',name:'療癒室 3',tag:'美容床 · 療癒 / 撥筋',size:'8㎡',cap:2,wk:300,we:350,min:1,feat:TF}
+  {id:'T1',name:'美容一',tag:'美容床 · 療癒 / 撥筋',size:'8㎡',cap:2,wk:300,we:350,min:1,feat:TF},
+  {id:'T2',name:'美容二',tag:'美容床 · 療癒 / 撥筋',size:'8㎡',cap:2,wk:300,we:350,min:1,feat:TF},
+  {id:'T3',name:'VIP 室',tag:'VIP · 美容床 · 療癒 / 撥筋',size:'12㎡',cap:2,wk:450,we:550,min:1,
+   feat:['空間較寬敞，更加隱密','專業美容床','可做身心療癒、面部撥筋','附休息座椅與茶水']}
 ];
 const OPEN=9,CLOSE=22,KEY='sanchong-bookings';
 const $=s=>document.querySelector(s);
