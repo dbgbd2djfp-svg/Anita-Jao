@@ -6,55 +6,57 @@
 <title>三重工作室 · 預約</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 友好、利落，像櫃檯人員遞給你一張預約卡
+/* VOICE: 溫柔、安靜，像美容室櫃檯遞給你一張預約卡
    IDEA: 工作室的平面圖 + 一張可以撕下的預約票根
    PICTURE: 四個空間的平面圖本身就是選擇器，點哪間就亮哪間
-   COLOUR and TYPE: 鈷藍主色，紙白輔色，珊瑚橙點睛；Noto Sans TC 900/400
+   COLOUR and TYPE: 藕粉主色，暖白輔色，乾燥玫瑰點睛；Noto Serif TC 標題 + Noto Sans TC 內文
    LAYOUT: 頂部即預約工具（平面圖→日期→時段→票根），下面是空間介紹、價格須知、常見問題、頁尾 */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f6f5f1,#0f1530);--paper:light-dark(#ffffff,#18204a);--ink:light-dark(#141a33,#eef0fa);
-  --mute:light-dark(#5a6180,#a7aed0);--line:light-dark(#dcdde6,#2b3566);
-  --blue:#2340d9;--blue2:light-dark(#e6eaff,#243080);--coral:#ff6b4a;--busy:light-dark(#eceef4,#1f2852)}
+  --bg:light-dark(#fbf7f5,#211b1e);--paper:light-dark(#ffffff,#2c2428);--ink:light-dark(#43303a,#f4e9eb);
+  --mute:light-dark(#8c747c,#c4afb5);--line:light-dark(#efdfdf,#463840);
+  --blush:light-dark(#f4e2df,#3a2c32);--blue:#a8687c;--blue2:light-dark(#fcf1f0,#4a3a41);
+  --coral:#dba3ab;--err:light-dark(#b24c5e,#f0a3b0);--busy:light-dark(#f3eeee,#352b30)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 a{color:inherit}
-h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,48px);font-weight:900}
-h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;margin-bottom:20px}
+h1,h2,h3,.logo{font-family:"Noto Serif TC","Songti TC",serif}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:20px}
 h3{font-size:19px;font-weight:700}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .mute{color:var(--mute)}.small{font-size:13px}
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--blush);color:var(--ink);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;text-decoration:none;margin-right:auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;margin-right:auto}
 .logo svg{width:30px;height:30px}
 nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
 nav .links a{text-decoration:none;opacity:.9;padding:8px 0}nav .links a:hover{opacity:1;text-decoration:underline}
 /* hero booking */
-.hero{background:var(--blue);color:#fff;padding-bottom:0}
+.hero{background:var(--blush);color:var(--ink);padding-bottom:0}
 .hero p.lead{max-width:60ch;margin:12px 0 26px;opacity:.88}
 .board{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start;color:var(--ink)}
-.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,26px);box-shadow:0 18px 40px -24px #000a}
+.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,26px);box-shadow:0 18px 40px -26px #7a4a5a66}
 .step{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-weight:700}
 .step b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;flex:none}
 .plan{width:100%;height:auto;display:block}
 .plan .room{cursor:pointer}
 .plan .room rect.fl{fill:var(--blue2);stroke:var(--line);stroke-width:2;transition:fill .2s}
-.plan .room:hover rect.fl{fill:light-dark(#d4dbff,#2c3a99)}
+.plan .room:hover rect.fl{fill:light-dark(#f7dfe2,#574450)}
 .plan .room.on rect.fl{fill:var(--blue);stroke:var(--coral);stroke-width:4}
 .plan .room.on text{fill:#fff}
 .plan text{fill:var(--ink);font-weight:700;font-size:20px}
 .plan text.s{font-weight:400;font-size:14px;fill:currentColor;opacity:.75}
-.plan .prop{fill:light-dark(#fff,#0f1530);opacity:.75}
+.plan .prop{fill:light-dark(#efd3d6,#211b1e);opacity:.8}
 .plan .room.on .prop{fill:#fff;opacity:.35}
-.plan:focus-visible,.room:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.plan:focus-visible,.room:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
 .days button{scroll-snap-align:start;flex:none;width:64px;min-height:68px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;line-height:1.25}
 .days button small{display:block;font-size:13px;color:var(--mute)}
@@ -62,22 +64,22 @@ nav .links a{text-decoration:none;opacity:.9;padding:8px 0}nav .links a:hover{op
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
 .slots button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
 .slots button:disabled{background:var(--busy);color:var(--mute);text-decoration:line-through;cursor:not-allowed;border-color:transparent}
-.slots button.on{background:var(--coral);border-color:var(--coral);color:#fff}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.slots button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--mute)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 /* ticket */
-.ticket{position:relative;background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -24px #000a}
-.ticket .top{background:var(--coral);color:#fff;padding:18px 22px}
-.ticket .top .big{font-size:clamp(26px,3vw,34px);font-weight:900;line-height:1.1}
+.ticket{position:relative;background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -26px #7a4a5a66}
+.ticket .top{background:linear-gradient(135deg,light-dark(#f2c9cc,#7a4c5c),light-dark(#e6bccb,#6a4558));color:var(--ink);padding:18px 22px}
+.ticket .top .big{font-family:"Noto Serif TC",serif;font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.1}
 .ticket .perf{height:0;border-top:2px dashed var(--line);margin:0 18px;position:relative}
-.ticket .perf::before,.ticket .perf::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--blue)}
+.ticket .perf::before,.ticket .perf::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--blush)}
 .ticket .perf::before{left:-30px}.ticket .perf::after{right:-30px}
 .ticket .body{padding:18px 22px 22px}
 dl.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 16px}
 dl.sum dt{color:var(--mute)}dl.sum dd{margin:0;text-align:right;font-weight:500}
 .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-bottom:16px}
-.total strong{font-size:30px;font-weight:900;white-space:nowrap}
+.total strong{font-size:30px;font-weight:700;white-space:nowrap}
 label{display:block;font-size:14px;font-weight:500;margin:10px 0 4px}
 input,select,textarea{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 textarea{min-height:70px;resize:vertical}
@@ -85,14 +87,14 @@ textarea{min-height:70px;resize:vertical}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--blue);color:#fff;font:700 16px inherit;font-family:inherit;cursor:pointer;width:100%;margin-top:16px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);width:auto;min-height:40px;margin:0;font-size:14px}
-.err{color:var(--coral);font-size:14px;min-height:1.2em;margin-top:6px}
+.err{color:var(--err);font-size:14px;min-height:1.2em;margin-top:6px}
 .done{text-align:center;padding:8px 0}
-.done .code{font-size:32px;font-weight:900;letter-spacing:.06em;color:var(--blue);margin:6px 0}
-.hero-foot{height:40px;background:linear-gradient(var(--blue) 50%,var(--bg) 50%);margin-top:28px}
+.done .code{font-size:32px;font-weight:700;letter-spacing:.06em;color:var(--blue);margin:6px 0}
+.hero-foot{height:40px;background:linear-gradient(var(--blush) 50%,var(--bg) 50%);margin-top:28px}
 /* rooms */
 .rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .room-card{background:var(--paper);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
-.room-card svg{display:block;width:100%;height:auto;background:var(--blue)}
+.room-card svg{display:block;width:100%;height:auto;background:var(--blush)}
 .room-card .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .room-card ul{margin:0;padding-left:18px;color:var(--mute)}
 .room-card .price{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:10px}
@@ -107,7 +109,7 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 details p{margin:8px 0 0;color:var(--mute)}
 .mine{display:grid;gap:10px}
 .mine .it{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.mine .it .c{font-weight:900;color:var(--blue)}
+.mine .it .c{font-weight:700;color:var(--blue)}
 footer{background:var(--ink);color:var(--bg)}
 footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 footer p{margin:4px 0;opacity:.8}
@@ -118,7 +120,7 @@ footer p{margin:4px 0;opacity:.8}
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="#fff"/><rect x="6" y="6" width="8" height="18" rx="2" fill="#2340d9"/><rect x="16" y="6" width="8" height="8" rx="2" fill="#ff6b4a"/><rect x="16" y="16" width="8" height="8" rx="2" fill="#2340d9"/></svg>三重工作室</a>
+  <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="8" fill="#a8687c"/><rect x="6" y="6" width="8" height="18" rx="3" fill="#fbf7f5"/><rect x="16" y="6" width="8" height="8" rx="3" fill="#dba3ab"/><rect x="16" y="16" width="8" height="8" rx="3" fill="#fbf7f5"/></svg>三重工作室</a>
   <div class="links"><a href="#book">立即預約</a><a href="#spaces">空間介紹</a><a href="#rules">價格須知</a><a href="#mine">我的預約</a><a href="#contact">聯絡我們</a></div>
 </div></nav>
 
@@ -133,7 +135,7 @@ footer p{margin:4px 0;opacity:.8}
       <div class="days" id="days"></div>
       <p class="step" style="margin-top:8px"><b>3</b>選擇時段 <span class="mute small">可連選多個小時</span></p>
       <div class="slots" id="slots"></div>
-      <div class="legend"><span><i style="background:var(--paper);border:1.5px solid var(--line)"></i>可預約</span><span><i style="background:var(--coral)"></i>已選</span><span><i style="background:var(--busy)"></i>已被預約</span></div>
+      <div class="legend"><span><i style="background:var(--paper);border:1.5px solid var(--line)"></i>可預約</span><span><i style="background:var(--blue)"></i>已選</span><span><i style="background:var(--busy)"></i>已被預約</span></div>
     </div>
     <div class="ticket" id="ticket"></div>
   </div>
@@ -266,9 +268,9 @@ function drawTicket(){
   </form>`;
 }
 function drawRooms(){
-  const icon={H:'<rect x="50" y="24" width="200" height="56" rx="4" fill="#fff" opacity=".9"/><rect x="62" y="94" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="100" y="94" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="138" y="94" width="24" height="12" rx="3" fill="#ff6b4a" opacity="1"/><rect x="176" y="94" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="214" y="94" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="62" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="100" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="138" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="176" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="214" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/>',
-    T1:'<rect x="60" y="80" width="180" height="40" rx="12" fill="#fff"/><rect x="200" y="86" width="30" height="28" rx="8" fill="#ff6b4a"/><path d="M80 120 V140 M220 120 V140" stroke="#fff" stroke-width="6"/><circle cx="90" cy="45" r="16" fill="#fff" opacity=".35"/>',T2:'<rect x="60" y="80" width="180" height="40" rx="12" fill="#fff"/><rect x="200" y="86" width="30" height="28" rx="8" fill="#ff6b4a"/><path d="M80 120 V140 M220 120 V140" stroke="#fff" stroke-width="6"/><circle cx="90" cy="45" r="16" fill="#fff" opacity=".35"/>',T3:'<rect x="60" y="80" width="180" height="40" rx="12" fill="#fff"/><rect x="200" y="86" width="30" height="28" rx="8" fill="#ff6b4a"/><path d="M80 120 V140 M220 120 V140" stroke="#fff" stroke-width="6"/><circle cx="90" cy="45" r="16" fill="#fff" opacity=".35"/>'};
-  $('#roomCards').innerHTML=ROOMS.map(r=>`<article class="room-card"><svg viewBox="0 0 300 160" aria-hidden="true"><rect x="0" y="140" width="300" height="20" fill="#000" opacity=".15"/>${icon[r.id]}</svg>
+  const icon={H:'<rect x="50" y="24" width="200" height="56" rx="4" fill="#fff" opacity=".9"/><rect x="62" y="94" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="100" y="94" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="138" y="94" width="24" height="12" rx="3" fill="#a8687c" opacity="1"/><rect x="176" y="94" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="214" y="94" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="62" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="100" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="138" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="176" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="214" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/>',
+    T1:'<rect x="60" y="80" width="180" height="40" rx="12" fill="#fff"/><rect x="200" y="86" width="30" height="28" rx="8" fill="#a8687c"/><path d="M80 120 V140 M220 120 V140" stroke="#fff" stroke-width="6"/><circle cx="90" cy="45" r="16" fill="#a8687c" opacity=".25"/>',T2:'<rect x="60" y="80" width="180" height="40" rx="12" fill="#fff"/><rect x="200" y="86" width="30" height="28" rx="8" fill="#a8687c"/><path d="M80 120 V140 M220 120 V140" stroke="#fff" stroke-width="6"/><circle cx="90" cy="45" r="16" fill="#a8687c" opacity=".25"/>',T3:'<rect x="60" y="80" width="180" height="40" rx="12" fill="#fff"/><rect x="200" y="86" width="30" height="28" rx="8" fill="#a8687c"/><path d="M80 120 V140 M220 120 V140" stroke="#fff" stroke-width="6"/><circle cx="90" cy="45" r="16" fill="#a8687c" opacity=".25"/>'};
+  $('#roomCards').innerHTML=ROOMS.map(r=>`<article class="room-card"><svg viewBox="0 0 300 160" aria-hidden="true"><rect x="0" y="140" width="300" height="20" fill="#a8687c" opacity=".15"/>${icon[r.id]}</svg>
     <div class="in"><h3>${r.name}</h3><div class="mute small">${r.tag} · ${r.size} · 最多 ${r.cap} 人</div>
     <ul>${r.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
     <div class="price"><span><b>${money(r.wk)}</b> <span class="mute small">/ 小時起</span></span><button class="btn ghost" type="button" data-pick="${r.id}">預約這間</button></div></div></article>`).join('');
