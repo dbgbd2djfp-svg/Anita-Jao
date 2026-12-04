@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三重工作室 · 预约</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 友好、利落，像前台小姐姐递给你一张预约卡
+   IDEA: 工作室的平面图 + 一张可以撕下的预约票根
+   PICTURE: 三间房的平面图本身就是选择器，点哪间就亮哪间
+   COLOUR and TYPE: 钴蓝主色，纸白辅色，珊瑚橙点睛；Noto Sans SC 900/400
+   LAYOUT: 顶部即预约工具（平面图→日期→时段→票根），下面是空间介绍、价格须知、常见问题、页脚 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f5f1,#0f1530);--paper:light-dark(#ffffff,#18204a);--ink:light-dark(#141a33,#eef0fa);
+  --mute:light-dark(#5a6180,#a7aed0);--line:light-dark(#dcdde6,#2b3566);
+  --blue:#2340d9;--blue2:light-dark(#e6eaff,#243080);--coral:#ff6b4a;--busy:light-dark(#eceef4,#1f2852)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);font-weight:900}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;margin-bottom:20px}
+h3{font-size:19px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.mute{color:var(--mute)}.small{font-size:13px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;text-decoration:none;margin-right:auto}
+.logo svg{width:30px;height:30px}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{text-decoration:none;opacity:.9;padding:8px 0}nav .links a:hover{opacity:1;text-decoration:underline}
+/* hero booking */
+.hero{background:var(--blue);color:#fff;padding-bottom:0}
+.hero p.lead{max-width:60ch;margin:12px 0 26px;opacity:.88}
+.board{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start;color:var(--ink)}
+.card{background:var(--paper);border-radius:18px;padding:clamp(16px,2.4vw,26px);box-shadow:0 18px 40px -24px #000a}
+.step{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-weight:700}
+.step b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;flex:none}
+.plan{width:100%;height:auto;display:block}
+.plan .room{cursor:pointer}
+.plan .room rect.fl{fill:var(--blue2);stroke:var(--line);stroke-width:2;transition:fill .2s}
+.plan .room:hover rect.fl{fill:light-dark(#d4dbff,#2c3a99)}
+.plan .room.on rect.fl{fill:var(--blue);stroke:var(--coral);stroke-width:4}
+.plan .room.on text{fill:#fff}
+.plan text{fill:var(--ink);font-weight:700;font-size:20px}
+.plan text.s{font-weight:400;font-size:14px;fill:currentColor;opacity:.75}
+.plan .prop{fill:light-dark(#fff,#0f1530);opacity:.75}
+.plan .room.on .prop{fill:#fff;opacity:.35}
+.plan:focus-visible,.room:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px}
+.days button{scroll-snap-align:start;flex:none;width:64px;min-height:68px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;line-height:1.25}
+.days button small{display:block;font-size:13px;color:var(--mute)}
+.days button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.days button.on small{color:inherit;opacity:.75}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slots button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.slots button:disabled{background:var(--busy);color:var(--mute);text-decoration:line-through;cursor:not-allowed;border-color:transparent}
+.slots button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* ticket */
+.ticket{position:relative;background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -24px #000a}
+.ticket .top{background:var(--coral);color:#fff;padding:18px 22px}
+.ticket .top .big{font-size:clamp(26px,3vw,34px);font-weight:900;line-height:1.1}
+.ticket .perf{height:0;border-top:2px dashed var(--line);margin:0 18px;position:relative}
+.ticket .perf::before,.ticket .perf::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--blue)}
+.ticket .perf::before{left:-30px}.ticket .perf::after{right:-30px}
+.ticket .body{padding:18px 22px 22px}
+dl.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 16px}
+dl.sum dt{color:var(--mute)}dl.sum dd{margin:0;text-align:right;font-weight:500}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-bottom:16px}
+.total strong{font-size:30px;font-weight:900;white-space:nowrap}
+label{display:block;font-size:14px;font-weight:500;margin:10px 0 4px}
+input,select,textarea{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:70px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--blue);color:#fff;font:700 16px inherit;font-family:inherit;cursor:pointer;width:100%;margin-top:16px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);width:auto;min-height:40px;margin:0;font-size:14px}
+.err{color:var(--coral);font-size:14px;min-height:1.2em;margin-top:6px}
+.done{text-align:center;padding:8px 0}
+.done .code{font-size:32px;font-weight:900;letter-spacing:.06em;color:var(--blue);margin:6px 0}
+.hero-foot{height:40px;background:linear-gradient(var(--blue) 50%,var(--bg) 50%);margin-top:28px}
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.room-card{background:var(--paper);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.room-card svg{display:block;width:100%;height:auto;background:var(--blue)}
+.room-card .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.room-card ul{margin:0;padding-left:18px;color:var(--mute)}
+.room-card .price{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px}
+.room-card .price b{font-size:22px;white-space:nowrap}
+/* info */
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{margin:8px 0 0;color:var(--mute)}
+.mine{display:grid;gap:10px}
+.mine .it{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.mine .it .c{font-weight:900;color:var(--blue)}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer p{margin:4px 0;opacity:.8}
+@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}.rooms{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}footer .wrap{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}nav .links{font-size:14px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="#fff"/><rect x="6" y="6" width="8" height="18" rx="2" fill="#2340d9"/><rect x="16" y="6" width="8" height="8" rx="2" fill="#ff6b4a"/><rect x="16" y="16" width="8" height="8" rx="2" fill="#2340d9"/></svg>三重工作室</a>
+  <div class="links"><a href="#book">立即预约</a><a href="#spaces">空间介绍</a><a href="#rules">价格须知</a><a href="#mine">我的预约</a><a href="#contact">联系我们</a></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap" id="book">
+  <h1>三个空间，一张票就够了</h1>
+  <p class="lead">摄影棚、录音室、排练室，按小时预约。选房间 → 选日期 → 选时段，右边票根即时算好价格。</p>
+  <div class="board">
+    <div class="card">
+      <p class="step"><b>1</b>选择空间 <span class="mute small" id="roomHint"></span></p>
+      <svg class="plan" viewBox="0 0 600 300" role="group" aria-label="工作室平面图，点选空间" id="plan"></svg>
+      <p class="step" style="margin-top:18px"><b>2</b>选择日期</p>
+      <div class="days" id="days"></div>
+      <p class="step" style="margin-top:8px"><b>3</b>选择时段 <span class="mute small">可连选多个小时</span></p>
+      <div class="slots" id="slots"></div>
+      <div class="legend"><span><i style="background:var(--paper);border:1.5px solid var(--line)"></i>可预约</span><span><i style="background:var(--coral)"></i>已选</span><span><i style="background:var(--busy)"></i>已被预约</span></div>
+    </div>
+    <div class="ticket" id="ticket"></div>
+  </div>
+</div><div class="hero-foot" aria-hidden="true"></div></header>
+
+<section class="band" id="spaces"><div class="wrap">
+  <h2>空间介绍</h2>
+  <div class="rooms" id="roomCards"></div>
+  <p class="mute small" style="margin-top:14px">以上空间配置与价格为示例内容，请按工作室实际情况修改。</p>
+</div></section>
+
+<section class="band" id="rules" style="background:var(--paper)"><div class="wrap info">
+  <div>
+    <h2>价格与时段</h2>
+    <table><thead><tr><th>空间</th><th class="n">平日 / 小时</th><th class="n">周末 / 小时</th><th class="n">最少</th></tr></thead><tbody id="priceRows"></tbody></table>
+    <p class="mute small">营业时间每天 09:00–22:00。连续预约 4 小时及以上享 9 折。</p>
+  </div>
+  <div>
+    <h2>常见问题</h2>
+    <details open><summary>可以改期或取消吗？</summary><p>使用前 24 小时以上可免费改期或取消；24 小时内取消收取 50% 费用。</p></details>
+    <details><summary>需要提前多久到？</summary><p>建议提前 10 分钟到场，预约时间包含进场布置与离场整理。</p></details>
+    <details><summary>可以自带器材吗？</summary><p>可以。大型灯具或乐器请在备注中说明，方便我们预留电源与动线。</p></details>
+    <details><summary>怎么付款？</summary><p>预约成功后工作室会与你联系确认，到场后付款即可。</p></details>
+  </div>
+</div></section>
+
+<section class="band" id="mine"><div class="wrap">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px"><h2>我的预约</h2><span class="mute small">保存在本浏览器中</span></div>
+  <div class="mine" id="mineList"></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div><h3>三重工作室</h3><p>摄影 · 录音 · 排练</p></div>
+  <div><h3>营业时间</h3><p>每天 09:00 – 22:00</p></div>
+  <div><h3>联系我们</h3><p>地址：（请填写）</p><p>电话：（请填写）</p></div>
+</div></footer>
+
+<script>
+{
+const ROOMS=[
+  {id:'A',name:'A 摄影棚',tag:'自然光 · 无影墙',size:'45㎡',cap:8,wk:600,we:800,min:2,
+   feat:['4.5m 弧形无影墙','南向大窗自然光','闪光灯 ×3 与柔光箱','化妆台与换衣间']},
+  {id:'B',name:'B 录音室',tag:'隔音 · 人声 / 播客',size:'18㎡',cap:4,wk:500,we:650,min:1,
+   feat:['专业声学处理','电容麦 ×2 与声卡','监听音箱与耳机','可录播客 / 配音']},
+  {id:'C',name:'C 排练室',tag:'镜墙 · 舞蹈 / 乐队',size:'35㎡',cap:12,wk:400,we:550,min:1,
+   feat:['整面镜墙与木地板','鼓组、音箱、键盘','蓝牙音响','可做舞蹈课、小型排练']}
+];
+const OPEN=9,CLOSE=22,KEY='sanchong-bookings';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const WD='日一二三四五六';
+const money=n=>'NT$ '+n.toLocaleString('en-US');
+let mine=[];try{mine=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){}};
+
+const today=new Date();today.setHours(0,0,0,0);
+const DAYS=Array.from({length:14},(_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+const st={room:'A',day:ymd(DAYS[0]),sel:[],done:null};
+
+// 示例：用日期和房间生成稳定的"已被预约"时段
+function sampleBusy(room,day){
+  let h=0;for(const c of room+day)h=(h*31+c.charCodeAt(0))>>>0;
+  const out=new Set();
+  for(let t=OPEN;t<CLOSE;t++){h=(h*1103515245+12345)>>>0;if(h%100<28)out.add(t)}
+  return out;
+}
+function busy(room,day){
+  const b=sampleBusy(room,day);
+  mine.filter(m=>m.room===room&&m.day===day).forEach(m=>{for(let t=m.start;t<m.end;t++)b.add(t)});
+  if(day===ymd(today)){const now=new Date().getHours();for(let t=OPEN;t<=now;t++)b.add(t)}
+  return b;
+}
+const isWeekend=day=>{const d=new Date(day+'T00:00');return d.getDay()===0||d.getDay()===6};
+const R=id=>ROOMS.find(r=>r.id===id);
+
+function drawPlan(){
+  const boxes={A:[10,10,330,280],B:[350,10,240,125],C:[350,145,240,145]};
+  const props={
+    A:'<path class="prop" d="M40 240 Q40 60 200 60 L310 60 L310 240 Z"/><circle class="prop" cx="270" cy="250" r="10"/>',
+    B:'<rect class="prop" x="520" y="30" width="50" height="34" rx="6"/><circle class="prop" cx="545" cy="100" r="12"/>',
+    C:'<rect class="prop" x="365" y="155" width="210" height="10" rx="3"/><circle class="prop" cx="550" cy="255" r="18"/>'
+  };
+  $('#plan').innerHTML=ROOMS.map(r=>{const[x,y,w,h]=boxes[r.id];
+    return `<g class="room${st.room===r.id?' on':''}" data-r="${r.id}" tabindex="0" role="button" aria-pressed="${st.room===r.id}" aria-label="${r.name}">
+      <rect class="fl" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/>${props[r.id]}
+      <text x="${x+18}" y="${y+h-40}">${r.name}</text><text class="s" x="${x+18}" y="${y+h-18}">${r.size} · ${r.cap}人</text></g>`}).join('');
+  $('#roomHint').textContent='已选 '+R(st.room).name;
+}
+function drawDays(){
+  $('#days').innerHTML=DAYS.map((d,i)=>{const k=ymd(d);
+    return `<button type="button" data-d="${k}" class="${st.day===k?'on':''}" aria-pressed="${st.day===k}"><small>${i===0?'今天':i===1?'明天':'周'+WD[d.getDay()]}</small><b>${d.getMonth()+1}/${d.getDate()}</b></button>`}).join('');
+}
+function drawSlots(){
+  const b=busy(st.room,st.day);
+  let html='';
+  for(let t=OPEN;t<CLOSE;t++){const on=st.sel.includes(t);
+    html+=`<button type="button" data-t="${t}" ${b.has(t)?'disabled aria-label="'+pad(t)+':00 已被预约"':''} class="${on?'on':''}" aria-pressed="${on}">${pad(t)}:00</button>`}
+  $('#slots').innerHTML=html;
+}
+function calc(){
+  if(!st.sel.length)return null;
+  const r=R(st.room),start=Math.min(...st.sel),end=Math.max(...st.sel)+1,hrs=end-start;
+  const rate=isWeekend(st.day)?r.we:r.wk,sub=rate*hrs,disc=hrs>=4?Math.round(sub*.1):0;
+  return{r,start,end,hrs,rate,sub,disc,total:sub-disc};
+}
+let draft={name:'',phone:'',people:'1',note:''};
+function drawTicket(){
+  const t=$('#ticket');
+  if(st.done){const m=st.done;
+    t.innerHTML=`<div class="top"><div class="small">预约已提交</div><div class="big">${esc(R(m.room).name)}</div></div><div class="perf"></div>
+    <div class="body done"><div class="mute small">预约编号</div><div class="code">${esc(m.code)}</div>
+    <p>${esc(m.day)}　${pad(m.start)}:00 – ${pad(m.end)}:00<br>${esc(m.name)} · ${money(m.total)}</p>
+    <p class="mute small">工作室会尽快与你联系确认。请截图保存此票根。</p>
+    <button class="btn" type="button" id="again">再约一次</button></div>`;return}
+  const c=calc(),d=new Date(st.day+'T00:00');
+  t.innerHTML=`<div class="top"><div class="small">你的预约票根</div><div class="big">${R(st.room).name}</div><div class="small">${d.getMonth()+1}月${d.getDate()}日 周${WD[d.getDay()]}${isWeekend(st.day)?' · 周末价':''}</div></div><div class="perf"></div>
+  <form class="body" id="form" novalidate>
+    <dl class="sum"><dt>时段</dt><dd>${c?pad(c.start)+':00 – '+pad(c.end)+':00':'<span class="mute">尚未选择</span>'}</dd>
+    <dt>时长</dt><dd>${c?c.hrs+' 小时':'—'}</dd><dt>单价</dt><dd>${money(isWeekend(st.day)?R(st.room).we:R(st.room).wk)} / 小时</dd>
+    ${c&&c.disc?`<dt>满 4 小时 9 折</dt><dd>− ${money(c.disc)}</dd>`:''}</dl>
+    <div class="total"><span>合计</span><strong>${c?money(c.total):'NT$ 0'}</strong></div>
+    <label for="f-name">姓名 *</label><input id="f-name" autocomplete="name" value="${esc(draft.name)}">
+    <div class="row2"><div><label for="f-phone">手机 *</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(draft.phone)}"></div>
+    <div><label for="f-people">人数</label><select id="f-people">${Array.from({length:R(st.room).cap},(_,i)=>`<option ${String(i+1)===draft.people?'selected':''}>${i+1}</option>`).join('')}</select></div></div>
+    <label for="f-note">备注</label><textarea id="f-note" placeholder="拍摄类型、自带器材等">${esc(draft.note)}</textarea>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit" ${c?'':'disabled'}>确认预约</button>
+  </form>`;
+}
+function drawRooms(){
+  const icon={A:'<rect x="40" y="30" width="140" height="90" rx="6" fill="#fff" opacity=".9"/><circle cx="230" cy="60" r="22" fill="#ff6b4a"/><path d="M230 82 L230 140 M210 140 L250 140" stroke="#fff" stroke-width="5"/>',
+    B:'<rect x="120" y="30" width="60" height="90" rx="30" fill="#fff"/><path d="M100 90 Q150 150 200 90" stroke="#ff6b4a" stroke-width="7" fill="none"/><path d="M150 120 V145 M125 145 H175" stroke="#fff" stroke-width="6"/>',
+    C:'<rect x="40" y="30" width="220" height="80" rx="6" fill="#fff" opacity=".3"/><circle cx="110" cy="120" r="24" fill="#ff6b4a"/><rect x="160" y="96" width="70" height="44" rx="6" fill="#fff"/>'};
+  $('#roomCards').innerHTML=ROOMS.map(r=>`<article class="room-card"><svg viewBox="0 0 300 160" aria-hidden="true"><rect x="0" y="140" width="300" height="20" fill="#000" opacity=".15"/>${icon[r.id]}</svg>
+    <div class="in"><h3>${r.name}</h3><div class="mute small">${r.tag} · ${r.size} · 最多 ${r.cap} 人</div>
+    <ul>${r.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
+    <div class="price"><span><b>${money(r.wk)}</b> <span class="mute small">/ 小时起</span></span><button class="btn ghost" type="button" data-pick="${r.id}">预约这间</button></div></div></article>`).join('');
+  $('#priceRows').innerHTML=ROOMS.map(r=>`<tr><td>${r.name}</td><td class="n">${money(r.wk)}</td><td class="n">${money(r.we)}</td><td class="n">${r.min} 小时</td></tr>`).join('');
+}
+function drawMine(){
+  const list=mine.filter(m=>m.day>=ymd(today)).sort((a,b)=>(a.day+pad(a.start)).localeCompare(b.day+pad(b.start)));
+  $('#mineList').innerHTML=list.length?list.map(m=>`<div class="it"><span class="c">${esc(m.code)}</span><span>${esc(R(m.room)?.name||m.room)}</span>
+    <span>${esc(m.day)} ${pad(m.start)}:00–${pad(m.end)}:00</span><span>${esc(m.name)} · ${money(m.total)}</span>
+    <button class="btn ghost" type="button" data-cancel="${esc(m.code)}">取消预约</button></div>`).join('')
+    :'<p class="mute">还没有预约。上方选好时段就能出票。</p>';
+}
+function all(){drawPlan();drawDays();drawSlots();drawTicket();drawMine()}
+
+function pickRoom(id){if(st.room===id)return;st.room=id;st.sel=[];st.done=null;all()}
+$('#plan').addEventListener('click',e=>{const g=e.target.closest('.room');if(g)pickRoom(g.dataset.r)});
+$('#plan').addEventListener('keydown',e=>{const g=e.target.closest('.room');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickRoom(g.dataset.r);$(`.room[data-r="${g.dataset.r}"]`).focus()}});
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.day=b.dataset.d;st.sel=[];st.done=null;drawDays();drawSlots();drawTicket()});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  const t=+b.dataset.t,bz=busy(st.room,st.day);st.done=null;
+  if(st.sel.includes(t)){st.sel=st.sel.length===1?[]:t===Math.min(...st.sel)||t===Math.max(...st.sel)?st.sel.filter(x=>x!==t):[t]}
+  else if(!st.sel.length)st.sel=[t];
+  else{const lo=Math.min(t,...st.sel),hi=Math.max(t,...st.sel);let ok=true;for(let x=lo;x<=hi;x++)if(bz.has(x))ok=false;
+    st.sel=ok?Array.from({length:hi-lo+1},(_,i)=>lo+i):[t]}
+  drawSlots();drawTicket()});
+$('#ticket').addEventListener('input',e=>{const k=e.target.id?.slice(2);if(k in draft)draft[k]=e.target.value});
+$('#ticket').addEventListener('change',e=>{const k=e.target.id?.slice(2);if(k in draft)draft[k]=e.target.value});
+$('#ticket').addEventListener('click',e=>{if(e.target.id==='again'){st.done=null;st.sel=[];drawSlots();drawTicket()}});
+$('#ticket').addEventListener('submit',e=>{e.preventDefault();const c=calc(),err=$('#err');
+  if(!c){err.textContent='请先选择时段';return}
+  if(c.hrs<c.r.min){err.textContent=`${c.r.name} 最少预约 ${c.r.min} 小时`;return}
+  if(!draft.name.trim()){err.textContent='请填写姓名';$('#f-name').focus();return}
+  if(!/^[0-9+\-\s]{8,15}$/.test(draft.phone.trim())){err.textContent='请填写正确的手机号码';$('#f-phone').focus();return}
+  const code='SC'+Date.now().toString(36).slice(-5).toUpperCase();
+  const m={code,room:c.r.id,day:st.day,start:c.start,end:c.end,total:c.total,name:draft.name.trim(),phone:draft.phone.trim(),people:draft.people,note:draft.note.trim(),at:new Date().toISOString()};
+  mine.push(m);save();st.done=m;st.sel=[];draft.note='';drawSlots();drawTicket();drawMine()});
+$('#roomCards').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;pickRoom(b.dataset.pick);$('#book').scrollIntoView()});
+$('#mineList').addEventListener('click',e=>{const b=e.target.closest('[data-cancel]');if(!b)return;
+  if(b.dataset.sure){mine=mine.filter(m=>m.code!==b.dataset.cancel);save();if(st.done?.code===b.dataset.cancel)st.done=null;all()}
+  else{b.dataset.sure='1';b.textContent='再点一次确认取消'}});
+
+drawRooms();all();
+}
+</script>
+</body>
+</html>
