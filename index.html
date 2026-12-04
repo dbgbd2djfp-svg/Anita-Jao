@@ -10,7 +10,7 @@
 <style>
 /* VOICE: 友好、利落，像櫃檯人員遞給你一張預約卡
    IDEA: 工作室的平面圖 + 一張可以撕下的預約票根
-   PICTURE: 三間房的平面圖本身就是選擇器，點哪間就亮哪間
+   PICTURE: 四個空間的平面圖本身就是選擇器，點哪間就亮哪間
    COLOUR and TYPE: 鈷藍主色，紙白輔色，珊瑚橙點睛；Noto Sans TC 900/400
    LAYOUT: 頂部即預約工具（平面圖→日期→時段→票根），下面是空間介紹、價格須知、常見問題、頁尾 */
 :root{color-scheme:light dark;
@@ -90,13 +90,13 @@ textarea{min-height:70px;resize:vertical}
 .done .code{font-size:32px;font-weight:900;letter-spacing:.06em;color:var(--blue);margin:6px 0}
 .hero-foot{height:40px;background:linear-gradient(var(--blue) 50%,var(--bg) 50%);margin-top:28px}
 /* rooms */
-.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .room-card{background:var(--paper);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
 .room-card svg{display:block;width:100%;height:auto;background:var(--blue)}
 .room-card .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .room-card ul{margin:0;padding-left:18px;color:var(--mute)}
-.room-card .price{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px}
-.room-card .price b{font-size:22px;white-space:nowrap}
+.room-card .price{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:10px}
+.room-card .price>span,.room-card .price .btn{white-space:nowrap}.room-card .price b{font-size:22px;white-space:nowrap}
 /* info */
 .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
 table{width:100%;border-collapse:collapse}
@@ -111,8 +111,9 @@ details p{margin:8px 0 0;color:var(--mute)}
 footer{background:var(--ink);color:var(--bg)}
 footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 footer p{margin:4px 0;opacity:.8}
-@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}.rooms{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}footer .wrap{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}nav .links{font-size:14px}}
+@media(max-width:1100px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rooms{grid-template-columns:minmax(0,1fr)}table{font-size:13px}footer .wrap{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}nav .links{font-size:14px}}
 </style>
 </head>
 <body>
@@ -122,8 +123,8 @@ footer p{margin:4px 0;opacity:.8}
 </div></nav>
 
 <header class="hero band" id="top"><div class="wrap" id="book">
-  <h1>三個空間，一張票就夠了</h1>
-  <p class="lead">攝影棚、錄音室、排練室，以小時計費。選房間 → 選日期 → 選時段，右邊票根即時算好價格。</p>
+  <h1>一間大教室，三間療癒室</h1>
+  <p class="lead">大教室可講課、辦講座與活動；三間療癒室備有美容床，可做療癒與面部撥筋。皆以小時計費。選房間 → 選日期 → 選時段，右邊票根即時算好價格。</p>
   <div class="board">
     <div class="card">
       <p class="step"><b>1</b>選擇空間 <span class="mute small" id="roomHint"></span></p>
@@ -154,7 +155,7 @@ footer p{margin:4px 0;opacity:.8}
     <h2>常見問題</h2>
     <details open><summary>可以改期或取消嗎？</summary><p>使用前 24 小時以上可免費改期或取消；24 小時內取消收取 50% 費用。</p></details>
     <details><summary>需要提前多久到？</summary><p>建議提前 10 分鐘到場，預約時間包含進場佈置與離場整理。</p></details>
-    <details><summary>可以自帶器材嗎？</summary><p>可以。大型燈具或樂器請在備註中說明，方便我們預留電源與動線。</p></details>
+    <details><summary>可以自帶器材或用品嗎？</summary><p>可以。講座需要額外設備、或療癒需要特別用品，請在備註中說明，方便我們事先準備。</p></details>
     <details><summary>怎麼付款？</summary><p>預約成功後工作室會與你聯絡確認，到場後付款即可。</p></details>
   </div>
 </div></section>
@@ -165,20 +166,20 @@ footer p{margin:4px 0;opacity:.8}
 </div></section>
 
 <footer class="band" id="contact"><div class="wrap">
-  <div><h3>三重工作室</h3><p>攝影 · 錄音 · 排練</p></div>
+  <div><h3>三重工作室</h3><p>講座 · 活動 · 療癒 · 撥筋</p></div>
   <div><h3>營業時間</h3><p>每天 09:00 – 22:00</p></div>
   <div><h3>聯絡我們</h3><p>地址：（請填寫）</p><p>電話：（請填寫）</p></div>
 </div></footer>
 
 <script>
 {
+const TF=['獨立空間，私密安靜','專業美容床','可做身心療癒、面部撥筋','備有洗手台與毛巾'];
 const ROOMS=[
-  {id:'A',name:'A 攝影棚',tag:'自然光 · 無影牆',size:'45㎡',cap:8,wk:600,we:800,min:2,
-   feat:['4.5m 弧形無影牆','南向大窗自然光','閃光燈 ×3 與柔光箱','化妝台與換衣間']},
-  {id:'B',name:'B 錄音室',tag:'隔音 · 人聲 / Podcast',size:'18㎡',cap:4,wk:500,we:650,min:1,
-   feat:['專業聲學處理','電容式麥克風 ×2 與音效卡','監聽音箱與耳機','可錄Podcast / 配音']},
-  {id:'C',name:'C 排練室',tag:'鏡牆 · 舞蹈 / 樂團',size:'35㎡',cap:12,wk:400,we:550,min:1,
-   feat:['整面鏡牆與木地板','鼓組、音箱、鍵盤','藍芽音響','可做舞蹈課、小型排練']}
+  {id:'H',name:'大教室',tag:'講課 · 講座 · 活動',size:'50㎡',cap:30,wk:800,we:1000,min:2,
+   feat:['投影機與布幕','白板與講台','桌椅可自由排列','麥克風與音響']},
+  {id:'T1',name:'療癒室 1',tag:'美容床 · 療癒 / 撥筋',size:'8㎡',cap:2,wk:300,we:350,min:1,feat:TF},
+  {id:'T2',name:'療癒室 2',tag:'美容床 · 療癒 / 撥筋',size:'8㎡',cap:2,wk:300,we:350,min:1,feat:TF},
+  {id:'T3',name:'療癒室 3',tag:'美容床 · 療癒 / 撥筋',size:'8㎡',cap:2,wk:300,we:350,min:1,feat:TF}
 ];
 const OPEN=9,CLOSE=22,KEY='sanchong-bookings';
 const $=s=>document.querySelector(s);
@@ -192,7 +193,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){}};
 
 const today=new Date();today.setHours(0,0,0,0);
 const DAYS=Array.from({length:14},(_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
-const st={room:'A',day:ymd(DAYS[0]),sel:[],done:null};
+const st={room:'H',day:ymd(DAYS[0]),sel:[],done:null};
 
 // 範例：用日期和房間生成穩定的"已被預約"時段
 function sampleBusy(room,day){
@@ -211,16 +212,15 @@ const isWeekend=day=>{const d=new Date(day+'T00:00');return d.getDay()===0||d.ge
 const R=id=>ROOMS.find(r=>r.id===id);
 
 function drawPlan(){
-  const boxes={A:[10,10,330,280],B:[350,10,240,125],C:[350,145,240,145]};
+  const boxes={H:[10,10,330,280],T1:[350,10,240,88],T2:[350,106,240,88],T3:[350,202,240,88]};
   const props={
-    A:'<path class="prop" d="M40 240 Q40 60 200 60 L310 60 L310 240 Z"/><circle class="prop" cx="270" cy="250" r="10"/>',
-    B:'<rect class="prop" x="520" y="30" width="50" height="34" rx="6"/><circle class="prop" cx="545" cy="100" r="12"/>',
-    C:'<rect class="prop" x="365" y="155" width="210" height="10" rx="3"/><circle class="prop" cx="550" cy="255" r="18"/>'
+    H:'<rect class="prop" x="60" y="32" width="230" height="10" rx="3"/><rect class="prop" x="60" y="90" width="30" height="18" rx="4"/><rect class="prop" x="108" y="90" width="30" height="18" rx="4"/><rect class="prop" x="156" y="90" width="30" height="18" rx="4"/><rect class="prop" x="204" y="90" width="30" height="18" rx="4"/><rect class="prop" x="252" y="90" width="30" height="18" rx="4"/><rect class="prop" x="60" y="124" width="30" height="18" rx="4"/><rect class="prop" x="108" y="124" width="30" height="18" rx="4"/><rect class="prop" x="156" y="124" width="30" height="18" rx="4"/><rect class="prop" x="204" y="124" width="30" height="18" rx="4"/><rect class="prop" x="252" y="124" width="30" height="18" rx="4"/><rect class="prop" x="60" y="158" width="30" height="18" rx="4"/><rect class="prop" x="108" y="158" width="30" height="18" rx="4"/><rect class="prop" x="156" y="158" width="30" height="18" rx="4"/><rect class="prop" x="204" y="158" width="30" height="18" rx="4"/><rect class="prop" x="252" y="158" width="30" height="18" rx="4"/><rect class="prop" x="60" y="192" width="30" height="18" rx="4"/><rect class="prop" x="108" y="192" width="30" height="18" rx="4"/><rect class="prop" x="156" y="192" width="30" height="18" rx="4"/><rect class="prop" x="204" y="192" width="30" height="18" rx="4"/><rect class="prop" x="252" y="192" width="30" height="18" rx="4"/>',
+    T1:'<rect class="prop" x="500" y="32" width="76" height="40" rx="10"/><rect class="prop" x="556" y="38" width="14" height="28" rx="5"/>',T2:'<rect class="prop" x="500" y="128" width="76" height="40" rx="10"/><rect class="prop" x="556" y="134" width="14" height="28" rx="5"/>',T3:'<rect class="prop" x="500" y="224" width="76" height="40" rx="10"/><rect class="prop" x="556" y="230" width="14" height="28" rx="5"/>'
   };
   $('#plan').innerHTML=ROOMS.map(r=>{const[x,y,w,h]=boxes[r.id];
     return `<g class="room${st.room===r.id?' on':''}" data-r="${r.id}" tabindex="0" role="button" aria-pressed="${st.room===r.id}" aria-label="${r.name}">
       <rect class="fl" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/>${props[r.id]}
-      <text x="${x+18}" y="${y+h-40}">${r.name}</text><text class="s" x="${x+18}" y="${y+h-18}">${r.size} · ${r.cap}人</text></g>`}).join('');
+      <text x="${x+18}" y="${y+h-(h<100?46:40)}">${r.name}</text><text class="s" x="${x+18}" y="${y+h-(h<100?22:18)}">${r.size} · ${r.cap}人</text></g>`}).join('');
   $('#roomHint').textContent='已選 '+R(st.room).name;
 }
 function drawDays(){
@@ -259,15 +259,14 @@ function drawTicket(){
     <label for="f-name">姓名 *</label><input id="f-name" autocomplete="name" value="${esc(draft.name)}">
     <div class="row2"><div><label for="f-phone">手機 *</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(draft.phone)}"></div>
     <div><label for="f-people">人數</label><select id="f-people">${Array.from({length:R(st.room).cap},(_,i)=>`<option ${String(i+1)===draft.people?'selected':''}>${i+1}</option>`).join('')}</select></div></div>
-    <label for="f-note">備註</label><textarea id="f-note" placeholder="拍攝類型、自帶器材等">${esc(draft.note)}</textarea>
+    <label for="f-note">備註</label><textarea id="f-note" placeholder="活動內容、療癒項目、需要的設備等">${esc(draft.note)}</textarea>
     <div class="err" id="err" role="alert"></div>
     <button class="btn" type="submit" ${c?'':'disabled'}>確認預約</button>
   </form>`;
 }
 function drawRooms(){
-  const icon={A:'<rect x="40" y="30" width="140" height="90" rx="6" fill="#fff" opacity=".9"/><circle cx="230" cy="60" r="22" fill="#ff6b4a"/><path d="M230 82 L230 140 M210 140 L250 140" stroke="#fff" stroke-width="5"/>',
-    B:'<rect x="120" y="30" width="60" height="90" rx="30" fill="#fff"/><path d="M100 90 Q150 150 200 90" stroke="#ff6b4a" stroke-width="7" fill="none"/><path d="M150 120 V145 M125 145 H175" stroke="#fff" stroke-width="6"/>',
-    C:'<rect x="40" y="30" width="220" height="80" rx="6" fill="#fff" opacity=".3"/><circle cx="110" cy="120" r="24" fill="#ff6b4a"/><rect x="160" y="96" width="70" height="44" rx="6" fill="#fff"/>'};
+  const icon={H:'<rect x="50" y="24" width="200" height="56" rx="4" fill="#fff" opacity=".9"/><rect x="62" y="94" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="100" y="94" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="138" y="94" width="24" height="12" rx="3" fill="#ff6b4a" opacity="1"/><rect x="176" y="94" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="214" y="94" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="62" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="100" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="138" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="176" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/><rect x="214" y="116" width="24" height="12" rx="3" fill="#fff" opacity="0.7"/>',
+    T1:'<rect x="60" y="80" width="180" height="40" rx="12" fill="#fff"/><rect x="200" y="86" width="30" height="28" rx="8" fill="#ff6b4a"/><path d="M80 120 V140 M220 120 V140" stroke="#fff" stroke-width="6"/><circle cx="90" cy="45" r="16" fill="#fff" opacity=".35"/>',T2:'<rect x="60" y="80" width="180" height="40" rx="12" fill="#fff"/><rect x="200" y="86" width="30" height="28" rx="8" fill="#ff6b4a"/><path d="M80 120 V140 M220 120 V140" stroke="#fff" stroke-width="6"/><circle cx="90" cy="45" r="16" fill="#fff" opacity=".35"/>',T3:'<rect x="60" y="80" width="180" height="40" rx="12" fill="#fff"/><rect x="200" y="86" width="30" height="28" rx="8" fill="#ff6b4a"/><path d="M80 120 V140 M220 120 V140" stroke="#fff" stroke-width="6"/><circle cx="90" cy="45" r="16" fill="#fff" opacity=".35"/>'};
   $('#roomCards').innerHTML=ROOMS.map(r=>`<article class="room-card"><svg viewBox="0 0 300 160" aria-hidden="true"><rect x="0" y="140" width="300" height="20" fill="#000" opacity=".15"/>${icon[r.id]}</svg>
     <div class="in"><h3>${r.name}</h3><div class="mute small">${r.tag} · ${r.size} · 最多 ${r.cap} 人</div>
     <ul>${r.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
